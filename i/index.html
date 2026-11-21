@@ -17,6 +17,8 @@ window.MJ_CONFIG = {
   androidPackage: 'com.mazen.flutterquiz',
   iosAppId: '6605936809',
   androidRedirectDelayMs: 1200,
+  /* iPhone والكمبيوتر: زر «اشترك من الموقع» ومعه الكود (?aff=). فارغ = بلا زر. */
+  webUrl: 'https://app.mujtahidacademy.com/pricing/',
   rememberDays: 30
 };
 </script>
@@ -258,6 +260,11 @@ html[data-platform="desktop"] .stores { grid-template-columns: 1fr; }
 .store-tx { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; text-align: right; }
 .store-tx small { font-size: 12px; opacity: .8; }
 .store-tx b { font-size: 18px; font-weight: 700; direction: ltr; unicode-bidi: isolate; letter-spacing: .01em; }
+/* the website button (iPhone / desktop): the code travels with the link */
+.store.web { background: var(--brand-grad); color: #fff; }
+.store.web:hover { filter: brightness(1.06); background: var(--brand-grad); }
+.store.web .store-tx b { direction: rtl; }
+.stores .store.web { grid-column: 1 / -1; }
 
 .redirect { margin: 14px 0 0; }
 .bar { height: 4px; border-radius: 4px; overflow: hidden; background: var(--soft); }
@@ -344,6 +351,10 @@ html[data-platform="desktop"] .stores { grid-template-columns: 1fr; }
     <p class="sub" id="hint-platform" hidden></p>
 
     <div class="stores" id="stores">
+      <a class="store web" id="btn-web" href="https://app.mujtahidacademy.com/pricing/" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="store-tx"><small>اشترك الآن والكود محفوظ</small><b>من موقع مجتهد</b></span>
+      </a>
       <a class="store" id="btn-play" href="https://play.google.com/store/apps/details?id=com.mazen.flutterquiz" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 2.4c-.5-.3-1.2.1-1.2.7v17.8c0 .6.7 1 1.2.7l15.4-8.9c.5-.3.5-1.1 0-1.4L5.2 2.4zm1.3 3.3 7.6 6.3-7.6 6.3V5.7z" fill-rule="evenodd"/></svg>
         <span class="store-tx"><small>حمّله من</small><b>Google Play</b></span>
@@ -613,6 +624,12 @@ window.MJ = (function () {
   btnIos.setAttribute('href', iosUrl);
   show(btnPlay, platform !== 'ios');
   show(btnIos, platform !== 'android');
+  /* iPhone has no install referrer and a desktop cannot install: the website
+     keeps the code (?aff=) all the way to the payment. */
+  var btnWeb = $('btn-web');
+  var webOn = !!(code && C.webUrl && /^https:\/\//.test(C.webUrl) && platform !== 'android');
+  if (webOn) btnWeb.setAttribute('href', C.webUrl + (C.webUrl.indexOf('?') < 0 ? '?' : '&') + 'aff=' + encodeURIComponent(code));
+  show(btnWeb, webOn);
 
   if (platform !== 'desktop') {
     var altLink = $('alt-link');
@@ -638,7 +655,9 @@ window.MJ = (function () {
     show($('steps'), true);
     var hp = $('hint-platform');
     if (platform === 'ios') {
-      hp.textContent = 'على iPhone لا يصل الكود إلى التطبيق تلقائياً: انسخه الآن، ثم اكتبه بعد تثبيت التطبيق.';
+      hp.textContent = webOn
+        ? 'على iPhone الأسهل: اشترك من موقع مجتهد ويبقى الكود معك تلقائياً. أو انسخ الكود واكتبه بعد تثبيت التطبيق.'
+        : 'على iPhone لا يصل الكود إلى التطبيق تلقائياً: انسخه الآن، ثم اكتبه بعد تثبيت التطبيق.';
       show(hp, true);
     } else if (platform === 'android') {
       hp.textContent = 'على أندرويد يصل الكود تلقائياً عادةً عند التثبيت من Google\u00a0Play، وإن لم يظهر لك فاكتبه بنفسك.';
