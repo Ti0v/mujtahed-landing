@@ -1,54 +1,16 @@
 # محاكي اختبارات قياس - مجتهد
+# https://mujtahidacademy.com
+
 User-agent: *
 Allow: /
-Sitemap: https://mujtahidacademy.com/sitemap.xml
-Sitemap: https://mujtahidacademy.com/sitemaps/index.xml
-
-# محاكي قياس - تحسين للـ Googlebot
-User-agent: Googlebot
-Allow: /
-Allow: /qudrat.html
-Allow: /qudrat-pdf.html
-Allow: /qudrat-kemi.html
-Allow: /qudrat-lafzi.html
-Allow: /tahsili.html
-Allow: /step.html
-Allow: /blog/
-Allow: /blog/index.html
-Allow: /blog/articles/
-Allow: /tools/
-Allow: /privacy-policy.html
-Allow: /terms.html
-
-# محاكي قياس - تحسين للـ Bingbot
-User-agent: Bingbot
-Allow: /
-Allow: /qudrat.html
-Allow: /qudrat-pdf.html
-Allow: /qudrat-kemi.html
-Allow: /qudrat-lafzi.html
-Allow: /tahsili.html
-Allow: /step.html
-Allow: /blog/
-Allow: /tools/
-Allow: /privacy-policy.html
-Allow: /terms.html
-
-# تحسين للـ Yandex
-User-agent: Yandexbot
-Allow: /
-
-# Block non-public
-User-agent: *
 Disallow: /admin/
 Disallow: /private/
 Disallow: /temp/
 Disallow: /404.html
 Disallow: /500.html
+Disallow: /auth-action.html
+Disallow: /speed-optimization.html
 
-# Allow images and assets
-User-agent: Googlebot-Image
-Allow: /images/
-
-# Host
-Host: https://mujtahidacademy.com
+Sitemap: https://mujtahidacademy.com/sitemap.xml
+# بنك الأسئلة (يخدمه Worker النطاق الرئيسي)
+Sitemap: https://mujtahidacademy.com/sitemaps/index.xml
