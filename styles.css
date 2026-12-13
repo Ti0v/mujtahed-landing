@@ -1972,6 +1972,27 @@ ul {
         margin-bottom: 36px;
     }
 
+    /* Three stats side by side on a phone: a 1fr column cannot shrink below
+       its content, and "170K+" at full size made the row wider than the
+       screen, which pushed the whole page sideways. Let the columns shrink
+       and size the figures to fit them. */
+    .stats--section {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stats--section .stat-item {
+        min-width: 0;
+        padding: 16px 6px;
+    }
+
+    .stats--section .stat-value {
+        font-size: clamp(1.15rem, 5.6vw, 1.6rem);
+    }
+
+    .stats--section .stat-label {
+        font-size: 0.75rem;
+    }
+
     .store-ratings {
         margin-bottom: 32px;
         padding-bottom: 32px;
