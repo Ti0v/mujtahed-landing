@@ -2132,3 +2132,111 @@ img {
         font-size: 0.85rem;
     }
 }
+
+/* Question bank links (landing pages → /topics) */
+.bank-links {
+    padding: 70px 0;
+    background: var(--bg-secondary);
+}
+
+.bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.bank-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 20px 18px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: var(--gradient-card);
+    border: var(--border-glass);
+    transition: var(--transition);
+}
+
+.bank-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.28);
+    box-shadow: var(--shadow-md);
+}
+
+.bank-card .bank-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.bank-card strong {
+    color: var(--text-main);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.bank-card small {
+    font-size: 0.85rem;
+}
+
+.bank-more {
+    margin-top: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.bank-more a {
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.bank-more a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .bank-links {
+        padding: 48px 0;
+    }
+
+    .bank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .bank-card {
+        padding: 16px 12px;
+    }
+
+    .bank-card strong {
+        font-size: 0.92rem;
+    }
+}
+
+/* Link to the web app (app.mujtahidacademy.com) in the header */
+.web-app-link {
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.bank-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 22px;
+}
+
+.bank-more .bank-web {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+}
+
+.bank-more .bank-web:hover {
+    text-decoration: none;
+    background: var(--primary-dark);
+}
