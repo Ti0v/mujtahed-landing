@@ -5,7 +5,7 @@
 Mujtahid is a free Saudi platform for practising the national standardized tests (Qiyas): General Aptitude (Qudrat), Achievement (Tahsili) and STEP English. It offers a mobile app, a web app, a public bank of 20,000+ solved questions, and a weighted-score (al-nisba al-mawzuna) calculator for Saudi university admission.
 
 ## أدوات مجانية
-- [حاسبة النسبة الموزونة](https://mujtahidacademy.com/tools/weighted-score-calculator.html): تحسب النسبة الموزونة للقبول الجامعي من الثانوية والقدرات والتحصيلي وSTEP، وتحسب الدرجة المطلوبة للوصول لنسبة معيّنة.
+- [حاسبة النسبة الموزونة](https://mujtahidacademy.com/tools/weighted-score-calculator): تحسب النسبة الموزونة للقبول الجامعي من الثانوية والقدرات والتحصيلي وSTEP، وتحسب الدرجة المطلوبة للوصول لنسبة معيّنة.
 - [بنك الأسئلة](https://mujtahidacademy.com/topics): أكثر من 20 ألف سؤال قدرات وتحصيلي محلول، مرتب حسب الأقسام، مع الإجابة الصحيحة.
 
 ## التدريب

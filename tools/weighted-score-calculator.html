@@ -10,12 +10,12 @@
         document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*=\"apps.apple.com\"],a[href*=\"play.google.com\"],a[href*=\"onelink.to\"]");if(!a)return;var p=/play.google/.test(a.href)?"android":/apps.apple/.test(a.href)?"ios":"auto";oaiq("measure","custom",{type:"custom",contents:[{id:p+"_app_download",content_type:"app"}]},{custom_event_name:"app_store_clicked"});},true);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>حاسبة النسبة الموزونة 2026–2027 مع STEP | الجامعات السعودية - مجتهد</title>
+    <title>حساب الموزونة 2027 | حاسبة النسبة الموزونة للجامعات السعودية - مجتهد</title>
     <meta name="description"
-        content="احسب نسبتك الموزونة للجامعات السعودية مجاناً: الثانوية والقدرات والتحصيلي واختبار STEP. واعرف كم تحتاج في التحصيلي أو القدرات لتصل للنسبة التي تريدها.">
+        content="حساب الموزونة في ثوانٍ: اكتب نسبة الثانوية ودرجة القدرات والتحصيلي وتطلع نسبتك الموزونة للقبول الجامعي. أوزان 30-30-40 جاهزة أو أوزان جامعتك، مع STEP.">
     <link rel="canonical" href="https://mujtahidacademy.com/tools/weighted-score-calculator">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="حاسبة النسبة الموزونة 2026–2027 مع STEP - مجتهد">
+    <meta property="og:title" content="حساب الموزونة 2027 | حاسبة النسبة الموزونة - مجتهد">
     <meta property="og:description" content="احسب نسبتك الموزونة واعرف الدرجة التي تحتاجها للقبول في الجامعات السعودية.">
     <meta property="og:url" content="https://mujtahidacademy.com/tools/weighted-score-calculator">
     <meta property="og:locale" content="ar_SA">
@@ -37,7 +37,7 @@
         {
           "@type": "WebApplication",
           "name": "حاسبة النسبة الموزونة",
-          "url": "https://mujtahidacademy.com/tools/weighted-score-calculator.html",
+          "url": "https://mujtahidacademy.com/tools/weighted-score-calculator",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Any",
           "inLanguage": "ar",
@@ -447,7 +447,7 @@
         <section class="calculator-section">
             <div class="container">
                 <div class="hero-text" style="text-align: center; margin-bottom: 40px;">
-                    <h1 style="font-size: 2.5rem; margin-bottom: 15px; color: #fff;">حاسبة النسبة الموزونة</h1>
+                    <h1 style="font-size: 2.5rem; margin-bottom: 15px; color: #fff;">حساب الموزونة: حاسبة النسبة الموزونة</h1>
                     <p style="color: #94a3b8; font-size: 1.1rem;">احسب نسبتك الموزونة للجامعات السعودية، مع اختبار STEP، واعرف الدرجة التي تحتاجها</p>
                 </div>
 
@@ -504,7 +504,7 @@
                         <div class="result-title">نسبتك الموزونة هي</div>
                         <div class="result-value" id="result-value">0.00%</div>
                         <div class="result-note" id="result-note"></div>
-                        <a class="result-cta" href="/topics">ارفع درجتك: تدرّب مجاناً على بنك الأسئلة</a>
+                        <a class="result-cta" href="https://app.mujtahidacademy.com/free-test/qudrat/">ارفع نسبتك: جرّب اختبار قدرات مجاني بدون تسجيل</a>
                     </div>
 
                     <div class="reverse-box">
@@ -529,7 +529,7 @@
                             <div class="result-title" id="reverse-title">تحتاج في التحصيلي</div>
                             <div class="result-value" id="reverse-value">—</div>
                             <div class="result-note" id="reverse-note"></div>
-                            <a class="result-cta" href="/topics">ابدأ التدريب الآن</a>
+                            <a class="result-cta" id="reverse-cta" href="https://app.mujtahidacademy.com/free-test/tahsili/">جرّب اختبار تحصيلي مجاني بدون تسجيل</a>
                         </div>
                     </div>
                 </div>
@@ -595,7 +595,8 @@
             <div class="bank-cta">
                 <h2>تبي ترفع نسبتك؟ ابدأ من القدرات والتحصيلي</h2>
                 <p>أكثر من 20 ألف سؤال محلول مجاناً في بنك أسئلة مجتهد، مرتبة حسب الأقسام والمهارات.</p>
-                <a class="btn-cta" href="/topics">تصفّح بنك الأسئلة</a>
+                <a class="btn-cta" href="https://app.mujtahidacademy.com/free-test/">اختبر نفسك مجاناً بدون تسجيل</a>
+                <a class="btn-cta alt" href="/topics">تصفّح بنك الأسئلة</a>
                 <a class="btn-cta alt" href="/#download-section">حمّل تطبيق مجتهد</a>
             </div>
 
@@ -680,6 +681,9 @@
                 var w = weights();
                 var key = $('solve-for').value;
                 $('reverse-title').textContent = 'تحتاج في ' + names[key];
+                var free = { qudrat: ['qudrat', 'قدرات'], tahsili: ['tahsili', 'تحصيلي'], step: ['step', 'STEP'] }[key];
+                $('reverse-cta').href = 'https://app.mujtahidacademy.com/free-test/' + free[0] + '/';
+                $('reverse-cta').textContent = 'جرّب اختبار ' + free[1] + ' مجاني بدون تسجيل';
                 var target = num('target');
                 if (!refreshWeights() || target === null) {
                     $('reverse-value').textContent = '—';
