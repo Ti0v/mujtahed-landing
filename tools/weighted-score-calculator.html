@@ -504,7 +504,7 @@
                         <div class="result-title">نسبتك الموزونة هي</div>
                         <div class="result-value" id="result-value">0.00%</div>
                         <div class="result-note" id="result-note"></div>
-                        <a class="result-cta" href="https://app.mujtahidacademy.com/free-test/qudrat/">ارفع نسبتك: جرّب اختبار قدرات مجاني بدون تسجيل</a>
+                        <a class="result-cta" href="/free-test/qudrat/">ارفع نسبتك: جرّب اختبار قدرات مجاني بدون تسجيل</a>
                     </div>
 
                     <div class="reverse-box">
@@ -529,7 +529,7 @@
                             <div class="result-title" id="reverse-title">تحتاج في التحصيلي</div>
                             <div class="result-value" id="reverse-value">—</div>
                             <div class="result-note" id="reverse-note"></div>
-                            <a class="result-cta" id="reverse-cta" href="https://app.mujtahidacademy.com/free-test/tahsili/">جرّب اختبار تحصيلي مجاني بدون تسجيل</a>
+                            <a class="result-cta" id="reverse-cta" href="/free-test/tahsili/">جرّب اختبار تحصيلي مجاني بدون تسجيل</a>
                         </div>
                     </div>
                 </div>
@@ -595,7 +595,7 @@
             <div class="bank-cta">
                 <h2>تبي ترفع نسبتك؟ ابدأ من القدرات والتحصيلي</h2>
                 <p>أكثر من 20 ألف سؤال محلول مجاناً في بنك أسئلة مجتهد، مرتبة حسب الأقسام والمهارات.</p>
-                <a class="btn-cta" href="https://app.mujtahidacademy.com/free-test/">اختبر نفسك مجاناً بدون تسجيل</a>
+                <a class="btn-cta" href="/free-test/">اختبر نفسك مجاناً بدون تسجيل</a>
                 <a class="btn-cta alt" href="/topics">تصفّح بنك الأسئلة</a>
                 <a class="btn-cta alt" href="/#download-section">حمّل تطبيق مجتهد</a>
             </div>
@@ -682,7 +682,7 @@
                 var key = $('solve-for').value;
                 $('reverse-title').textContent = 'تحتاج في ' + names[key];
                 var free = { qudrat: ['qudrat', 'قدرات'], tahsili: ['tahsili', 'تحصيلي'], step: ['step', 'STEP'] }[key];
-                $('reverse-cta').href = 'https://app.mujtahidacademy.com/free-test/' + free[0] + '/';
+                $('reverse-cta').href = '/free-test/' + free[0] + '/';
                 $('reverse-cta').textContent = 'جرّب اختبار ' + free[1] + ' مجاني بدون تسجيل';
                 var target = num('target');
                 if (!refreshWeights() || target === null) {
